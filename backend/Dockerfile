@@ -7,7 +7,7 @@ ENV PIP_DEFAULT_TIMEOUT=120 \
     UV_HTTP_TIMEOUT=120 \
     PIP_RETRIES=5
 
-RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir
 
 # 1. Install CPU-only torch first
 RUN pip install --no-cache-dir \
