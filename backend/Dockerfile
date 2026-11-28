@@ -1,12 +1,17 @@
 
 FROM python:3.13.15-slim
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
 WORKDIR /app
 COPY . .
 
-RUN pip install --no-cache-dir uv
-RUN uv pip install --system --no-cache torch --index-url https://download.pytorch.org/whl/cpu
-RUN uv pip install --system --no-cache -r requirements.txt
+ENV UV_HTTP_TIMEOUT=300
+
+RUN uv pip install --system --no-cache \
+    torch \
+    --index-url https://download.pytorch.org/whl/cpu \
+    && uv pip install --system --no-cache -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 
