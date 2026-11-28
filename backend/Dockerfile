@@ -3,11 +3,9 @@ FROM python:3.13.15-slim
 
 WORKDIR /app
 
-ENV PIP_DEFAULT_TIMEOUT=120 \
+ENV PIP_DEFAULT_TIMEOUT=300 \
     UV_HTTP_TIMEOUT=120 \
     PIP_RETRIES=5
-
-RUN pip install --no-cache-dir
 
 # 1. Install CPU-only torch first
 RUN pip install --no-cache-dir \
