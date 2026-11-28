@@ -8,10 +8,9 @@ COPY . .
 
 ENV UV_HTTP_TIMEOUT=300
 
-RUN uv pip install --system --no-cache \
-    torch \
-    --index-url https://download.pytorch.org/whl/cpu \
-    && uv pip install --system --no-cache -r requirements.txt
+RUN uv pip install --system --no-cache --no-index --find-links=/app/wheels \
+    torch -r requirements.txt \
+    && rm -rf /app/wheels
 
 ENV HF_HOME=/app/huggingface
 
